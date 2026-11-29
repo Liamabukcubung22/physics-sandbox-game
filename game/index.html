@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUNTUH! — Sandbox Fisika</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🧱 RUNTUH! <span>Sandbox Fisika</span></div>
+    <nav id="levels" aria-label="Level">
+      <button data-level="0" class="level-btn active">1 · Jembatan</button>
+      <button data-level="1" class="level-btn">2 · Menara</button>
+      <button data-level="2" class="level-btn">3 · Kereta</button>
+      <button data-level="3" class="level-btn">★ Bebas</button>
+    </nav>
+    <div id="scorebox">Skor <b id="score">0</b> · ⭐ <b id="stars">–</b></div>
+  </header>
+
+  <div id="stage">
+    <aside id="toolbar" aria-label="Toolbar bangun">
+      <div class="tool-title">ALAT BANGUN</div>
+      <button class="tool active" data-tool="grab" title="Geser bagian (V)">✋<span>Geser</span><kbd>V</kbd></button>
+      <button class="tool" data-tool="wood" title="Balok kayu — drag dua titik (1)">🪵<span>Kayu</span><kbd>1</kbd></button>
+      <button class="tool" data-tool="steel" title="Balok baja, lebih kuat (2)">🔩<span>Baja</span><kbd>2</kbd></button>
+      <button class="tool" data-tool="wheel" title="Roda — klik untuk menaruh (3)">🛞<span>Roda</span><kbd>3</kbd></button>
+      <button class="tool" data-tool="ball" title="Bola berat (4)">⚽<span>Bola</span><kbd>4</kbd></button>
+      <button class="tool" data-tool="rope" title="Tali — drag dari titik jangkar (5)">🪢<span>Tali</span><kbd>5</kbd></button>
+      <button class="tool" data-tool="bomb" title="Bom — meledak saat jalan (6)">💣<span>Bom</span><kbd>6</kbd></button>
+      <button class="tool danger" data-tool="erase" title="Hapus bagian (7)">🧽<span>Hapus</span><kbd>7</kbd></button>
+      <div class="tool-sep"></div>
+      <button id="btn-play" class="action play" title="Jalankan / jeda fisika (Spasi)">▶ Jalankan</button>
+      <button id="btn-reset" class="action" title="Kembali ke bangunan awal (R)">↺ Ulangi</button>
+      <button id="btn-clear" class="action" title="Hapus semua bagian">🗑 Bersihkan</button>
+      <div class="tool-sep"></div>
+      <label class="slider-row">Gravitasi
+        <input id="gravity" type="range" min="0" max="200" value="100">
+        <b id="gravity-val">1.0×</b>
+      </label>
+      <label class="check-row"><input id="snap" type="checkbox" checked> Jepret grid 20px</label>
+      <label class="check-row"><input id="sound" type="checkbox" checked> Suara</label>
+      <div id="budget">Bagian: <b id="part-count">0</b> / <b id="part-max">12</b></div>
+      <div id="goal-box">
+        <div class="tool-title">🎯 MISI</div>
+        <p id="goal-text"></p>
+        <div id="goal-state">Belum diuji</div>
+      </div>
+    </aside>
+
+    <div id="canvas-wrap">
+      <canvas id="game" width="1280" height="800"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="hint">Drag untuk meletakkan balok · Spasi = jalankan fisika · A/D = gas kendaraan</div>
+    </div>
+  </div>
+
+  <footer id="statusbar">
+    <span id="mode-label">MODE BANGUN — fisika beku, susun dulu strukturnya</span>
+    <span id="fps">60 fps</span>
+    <span id="tip">Roda + balok = kendaraan. Tali gantung beban. Bom meruntuhkan apa saja.</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
